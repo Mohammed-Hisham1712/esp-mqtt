@@ -2049,7 +2049,7 @@ esp_err_t esp_mqtt_client_register_event(esp_mqtt_client_handle_t client, esp_mq
         client->config->event_handle = NULL;
     }
 
-    return esp_event_handler_register_with(client->config->event_loop_handle, MQTT_EVENTS, event, event_handler, event_handler_arg);
+    return esp_event_handler_instance_register_with(client->config->event_loop_handle, MQTT_EVENTS, event, event_handler, event_handler_arg, NULL);
 #else
     ESP_LOGE(TAG, "Registering event handler while event loop not available in IDF version %s", IDF_VER);
     return ESP_FAIL;
